@@ -1,5 +1,5 @@
 
-import { FlatList, Image, StyleSheet, Text, View } from "react-native";
+import { Dimensions, FlatList, Image, ScrollView, StyleSheet, Text, Touchable, TouchableOpacity, View } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 
 const filmesEmAlta = [
@@ -55,6 +55,28 @@ const Filmes = [
   }
 ]
 
+
+const bannerData = [
+  {
+    id: 1,
+    title: "Your eyes tell",
+    image: "https://m.media-amazon.com/images/S/pv-target-images/a052b2f0cd3c8150f725ff2ab68784e9b83a43c800ec7ec1372efe0485a4de57.jpg"
+  },
+
+  {
+    id: 2,
+    title: "Game of Thrones",
+    image: "https://t.ctcdn.com.br/UR_7l5dPbvvFP2Sc9qqfF2369t8=/640x360/smart/i350335.jpeg"
+  },
+
+  {
+    id: 3,
+    title: "Anne with an E",
+    image: "https://miro.medium.com/1*_UEqbGLnWL6m3gnCH1uTzA.jpeg"
+  },
+
+]
+
 const Series = [
   {
     id: 1,
@@ -81,71 +103,104 @@ const Series = [
   }
 ]
 
+//pega o tamanho maximo da tela do dispositivo 
+const { width } = Dimensions.get("window")
+
 
 export default function Index() {
   return (
     <SafeAreaView style={style.container}>
 
-      <View >
-        <Text style={style.mainTitle}>SenaiFlix</Text>
-        <Text style={style.welcomeText}>O melhor app para quem ama filme e séries</Text>
-      </View>
+      <ScrollView showsVerticalScrollIndicator={false}>
 
-      <View style={style.section}>
-        <Text style={style.sectionTitle}> Filmes em Alta</Text>
-        <FlatList
-          contentContainerStyle={style.movieList}
-          horizontal
-          showsHorizontalScrollIndicator={false}      
-          data={filmesEmAlta}
-          renderItem={(({ item }) => (
-            <View style={style.movieItem}>
-              <Image style={style.movieImage} source={{ uri: item.image }} />
-              <Text style={style.movieTitle}>{item.title}</Text>
+        <View >
+          <Text style={style.mainTitle}>SenaiFlix</Text>
+          <Text style={style.welcomeText}>O melhor app para quem ama filme e séries</Text>
+        </View>
 
-            </View>
-          ))} >
-
-        </FlatList>
-      </View>
-
-      <View style={style.section}>
-        <Text style={style.sectionTitle}> Filmes</Text>
-        <FlatList
-          contentContainerStyle={style.movieList}
-          horizontal
-          showsHorizontalScrollIndicator={false}      
-          data={Filmes}
-          renderItem={(({ item }) => (
-            <View style={style.movieItem}>
-              <Image style={style.movieImage} source={{ uri: item.image }} />
-              <Text style={style.movieTitle}>{item.title}</Text>
-
-            </View>
-          ))} >
-
-        </FlatList>
-      </View>
 
         <View style={style.section}>
-        <Text style={style.sectionTitle}> Séries</Text>
-        <FlatList
-          contentContainerStyle={style.movieList}
-          horizontal
-          showsHorizontalScrollIndicator={false}      
-          data={Series}
-          renderItem={(({ item }) => (
-            <View style={style.movieItem}>
-              <Image style={style.movieImage} source={{ uri: item.image }} />
-              <Text style={style.movieTitle}>{item.title}</Text>
+          <FlatList
+            data={bannerData}
+            horizontal
+            showsHorizontalScrollIndicator={false}
+            renderItem={(({ item }) => (
 
-            </View>
-          ))} >
+              <View style={style.bannerContainer}>
+                <View style={style.bannerItem}>
+                  <Image style={style.bannerImage} source={{ uri: item.image }}></Image>
+                  <Text style={style.bannerTitle}>{item.title}</Text>
+                
+                <TouchableOpacity style={style.bannerButton}>
+                  <Text style={style.bannerButtonText}> Assistir </Text>
+                </TouchableOpacity>
+                
+                </View>
+              </View>
 
-        </FlatList>
-      </View>
+
+            ))}
 
 
+          />
+        </View>
+
+
+
+        <View style={style.section}>
+          <Text style={style.sectionTitle}> Filmes em Alta</Text>
+          <FlatList
+            contentContainerStyle={style.movieList}
+            horizontal
+            showsHorizontalScrollIndicator={false}
+            data={filmesEmAlta}
+            renderItem={(({ item }) => (
+              <View style={style.movieItem}>
+                <Image style={style.movieImage} source={{ uri: item.image }} />
+                <Text style={style.movieTitle}>{item.title}</Text>
+
+              </View>
+            ))} >
+
+          </FlatList>
+        </View>
+
+        <View style={style.section}>
+          <Text style={style.sectionTitle}> Filmes</Text>
+          <FlatList
+            contentContainerStyle={style.movieList}
+            horizontal
+            showsHorizontalScrollIndicator={false}
+            data={Filmes}
+            renderItem={(({ item }) => (
+              <View style={style.movieItem}>
+                <Image style={style.movieImage} source={{ uri: item.image }} />
+                <Text style={style.movieTitle}>{item.title}</Text>
+
+              </View>
+            ))} >
+
+          </FlatList>
+        </View>
+
+        <View style={style.section}>
+          <Text style={style.sectionTitle}> Séries</Text>
+          <FlatList
+            contentContainerStyle={style.movieList}
+            horizontal
+            showsHorizontalScrollIndicator={false}
+            data={Series}
+            renderItem={(({ item }) => (
+              <View style={style.movieItem}>
+                <Image style={style.movieImage} source={{ uri: item.image }} />
+                <Text style={style.movieTitle}>{item.title}</Text>
+
+              </View>
+            ))} >
+
+          </FlatList>
+        </View>
+      </ScrollView>
     </SafeAreaView>
 
   );
@@ -156,7 +211,7 @@ const style = StyleSheet.create({
     paddingTop: 10,
     paddingHorizontal: 15,
     backgroundColor: "#000",
-    flex: 1 // ocupa a tela inteira 
+    flex: 1, // ocupa a tela inteira 
 
   },
 
@@ -205,9 +260,53 @@ const style = StyleSheet.create({
 
   section: {
     marginBottom: 30
+  },
+
+  bannerImage: {
+    width: "100%",
+    height: 200,
+    resizeMode: "cover",
+    borderRadius: 8
+
+  },
+
+  bannerTitle: {
+    color: "#fff",
+    fontSize: 20,
+    fontWeight: "bold",
+    position: "absolute",
+    bottom: 50,
+    left: 20
+  },
+
+  bannerItem: {
+    flex: 1,
+    height: 200,
+    paddingHorizontal: 5,
+    position: "relative"
+
+  },
+
+  bannerContainer: {
+    width: width - 30
+  },
+
+  bannerButton:{
+    backgroundColor: "#8B0000",
+    borderRadius: 5,
+    paddingVertical: 6,
+    paddingHorizontal: 16,
+    position: "absolute",
+    bottom: 10,
+    left: 15
+
+  },
+
+  bannerButtonText: {
+    color: "#fff",
+    fontSize: 13,
+    fontWeight: "bold"
+
   }
-
-
-
-
 })
+
